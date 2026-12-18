@@ -4,7 +4,6 @@ Run `python3 tools/build.py` from the repo root, then commit the generated HTML.
 import html, os
 
 EMAIL = "ramblaapps@gmail.com"
-DOWNLOAD_URL = "https://github.com/FedeOlivares/Betternotes-Site/releases"  # DOWNLOAD_URL: change here for the Play Store link
 UPDATED = {"en": "18 December 2026", "es": "18 de diciembre de 2026", "pt": "18 de dezembro de 2026"}
 
 L = {}
@@ -16,7 +15,7 @@ L["en"] = dict(
     pills=("No account", "No ads", "No cloud"),
     h1="Notes and PDFs, made for the stylus.",
     lead="Write, draw, annotate PDFs, plan your year and keep your study material in notebooks. It all stays on your device, and handwriting search runs on it too.",
-    download="Download", policy="Privacy policy",
+    download="Coming soon on Google Play", policy="Privacy policy",
     note="Needs Android 15 or newer. Built for tablets with a stylus and tested on multiple Android tablets. The app is in English and Spanish.",
     feat_h="What you can do",
     tabs=(
@@ -39,7 +38,7 @@ L["es"] = dict(
     pills=("Sin cuenta", "Sin anuncios", "Sin nube"),
     h1="Notas y PDF, hechos para el lápiz.",
     lead="Escribe, dibuja, anota PDF, planifica tu año y reúne tu material de estudio en cuadernos. Todo se queda en tu dispositivo, y la búsqueda de escritura a mano también funciona en él.",
-    download="Descargar", policy="Política de privacidad",
+    download="Próximamente en Google Play", policy="Política de privacidad",
     note="Requiere Android 15 o superior. Hecha para tablets con lápiz y probada en varias tablets Android. La app está en inglés y español.",
     feat_h="Qué puedes hacer",
     tabs=(
@@ -62,7 +61,7 @@ L["pt"] = dict(
     pills=("Sem conta", "Sem anúncios", "Sem nuvem"),
     h1="Anotações e PDFs, feitos para a caneta.",
     lead="Escreva, desenhe, anote PDFs, planeje o seu ano e reúna o seu material de estudo em cadernos. Tudo fica no seu dispositivo, e a busca por escrita à mão também roda nele.",
-    download="Baixar", policy="Política de privacidade",
+    download="Em breve no Google Play", policy="Política de privacidade",
     note="Requer Android 15 ou mais recente. Feito para tablets com caneta e testado em vários tablets Android. O app está em inglês e espanhol; esta página também está em português.",
     feat_h="O que você pode fazer",
     tabs=(
@@ -225,7 +224,7 @@ def index(lang):
       <ul class="pills"><li>{p[0]}</li><li>{p[1]}</li><li>{p[2]}</li></ul>
       <h1>{e(lang['h1'])}</h1>
       <p class="lead">{e(lang['lead'])}</p>
-      <a class="btn" href="{DOWNLOAD_URL}">{lang['download']}</a>
+      <span class="btn">{lang['download']}</span>
       <a class="btn ghost" href="privacy.html">{lang['policy']}</a>
       <p class="note">{e(lang['note'])}</p>
     </div>
